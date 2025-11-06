@@ -28,7 +28,7 @@ export default function DashboardPage({ user, setUser }) {
   // Fetch all feedbacks
   const fetchFeedbacks = async () => {
     try {
-      const res = await axios.get("http://localhost:5000/feedbacks", {
+      const res = await axios.get("https://feedback-backend-1-gj7t.onrender.com/feedbacks", {
         headers: { Authorization: `Bearer ${user.token}` },
       });
       setFeedbacks(res.data);
@@ -77,7 +77,7 @@ useEffect(() => {
       if (editingFeedback) {
         // Update feedback
         await axios.put(
-          `http://localhost:5000/feedbacks/${editingFeedback.id}`,
+          `https://feedback-backend-1-gj7t.onrender.com/feedbacks/${editingFeedback.id}`,
           { ...newFeedback, rating: parseInt(newFeedback.rating) },
           { headers: { Authorization: `Bearer ${user.token}` } }
         );
@@ -85,7 +85,7 @@ useEffect(() => {
       } else {
         // Add new feedback
         await axios.post(
-          "http://localhost:5000/feedbacks",
+          "https://feedback-backend-1-gj7t.onrender.com/feedbacks",
           { ...newFeedback, rating: parseInt(newFeedback.rating) },
           { headers: { Authorization: `Bearer ${user.token}` } }
         );
@@ -103,7 +103,7 @@ useEffect(() => {
   const handleDelete = async (id) => {
     if (!window.confirm("Are you sure you want to delete this feedback?")) return;
     try {
-      await axios.delete(`http://localhost:5000/feedbacks/${id}`, {
+      await axios.delete(`https://feedback-backend-1-gj7t.onrender.com/feedbacks/${id}`, {
         headers: { Authorization: `Bearer ${user.token}` },
       });
       fetchFeedbacks();

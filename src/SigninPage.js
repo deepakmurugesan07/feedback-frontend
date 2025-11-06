@@ -12,7 +12,7 @@ export default function SigninPage() {
     if (!username || !password) return alert("Fill all fields");
 
     try {
-      await axios.post("http://localhost:5000/signin", { username, password });
+      await axios.post("https://feedback-backend-1-gj7t.onrender.com/signin", { username, password });
       alert("User registered! Please login.");
       navigate("/login");
     } catch (err) {

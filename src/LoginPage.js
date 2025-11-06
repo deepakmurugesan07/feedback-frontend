@@ -12,7 +12,7 @@ export default function LoginPage({ setUser }) {
     if (!username || !password) return alert("Fill all fields");
 
     try {
-      const res = await axios.post("http://localhost:5000/login", { username, password });
+      const res = await axios.post("https://feedback-backend-1-gj7t.onrender.com/login", { username, password });
       setUser({ username: res.data.username, token: res.data.token });
       navigate("/dashboard");
     } catch (err) {
